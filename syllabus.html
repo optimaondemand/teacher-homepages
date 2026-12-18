@@ -224,11 +224,11 @@
 
         <p class="hint tight" style="font-weight:600; color:var(--navy);">Which section is this syllabus for?</p>
         <div class="seg" id="segMode">
-          <label id="segLive"><input type="radio" name="mode" value="Live" data-path="meta.mode" />Live (synchronous)</label>
-          <label id="segOD"><input type="radio" name="mode" value="OnDemand" data-path="meta.mode" />On-Demand (asynchronous)</label>
+          <label id="segLive"><input type="radio" name="mode" value="Live" data-path="meta.mode" />Teacher-Led (synchronous)</label>
+          <label id="segOD"><input type="radio" name="mode" value="OnDemand" data-path="meta.mode" />Self-Guided (asynchronous)</label>
         </div>
-        <p class="hint">This is the one switch that changes wording all through the document: a Live syllabus says <em>teacher</em> and
-          measures attendance by presence, an On-Demand one says <em>facilitator</em> and measures it by completion. Build one, switch, and
+        <p class="hint">This is the one switch that changes wording all through the document: a Teacher-Led syllabus says <em>teacher</em> and
+          measures attendance by presence, a Self-Guided one says <em>facilitator</em> and measures it by completion. Build one, switch, and
           build the other.</p>
 
         <div class="row">
@@ -256,7 +256,7 @@
             <input type="text" data-path="meta.code" placeholder="Florida 1700100 &middot; Full-year course" /></label>
         </div>
         <label class="f"><span>Format line (leave blank for the standard wording)</span>
-          <input type="text" data-path="meta.fmt" placeholder="Live (synchronous) - scheduled classes on Optima's VR campus" /></label>
+          <input type="text" data-path="meta.fmt" placeholder="Teacher-Led (synchronous) - scheduled classes on Optima's VR campus" /></label>
       </div>
     </section>
 
@@ -820,11 +820,11 @@
   // What this section is called depends on which section it is for.
   function role() { return state.meta.mode === 'Live' ? 'teacher' : 'facilitator'; }
   function isLive() { return state.meta.mode === 'Live'; }
-  function modeLabel() { return isLive() ? 'Live (Synchronous)' : 'On-Demand (Asynchronous)'; }
+  function modeLabel() { return isLive() ? 'Teacher-Led (Synchronous)' : 'Self-Guided (Asynchronous)'; }
   function fmtLine() {
     return t(state.meta.fmt) || (isLive()
-      ? 'Live (synchronous) · scheduled classes on Optima’s VR campus'
-      : 'On-Demand (asynchronous) · self-paced within each quarter');
+      ? 'Teacher-Led (synchronous) · scheduled classes on Optima’s VR campus'
+      : 'Self-Guided (asynchronous) · self-paced within each quarter');
   }
   function fill(s) { return String(s == null ? '' : s).replace(/\{role\}/g, role()); }
 
@@ -897,19 +897,19 @@
       if (!state.delivery.on) return [];
       var cum = t(state.delivery.cumulative);
       if (isLive()) {
-        out.push({ t: 'bar', text: 'Live (Synchronous) Learning' });
-        out.push({ t: 'body', text: 'In the **Live** section you join scheduled class meetings on Optima’s VR campus, where your teacher leads instruction in real time and you learn alongside classmates. The readings, activities, assignments, and projects are the same as the On-Demand course; what differs is the pacing — the class moves through the material together on the class schedule rather than at each scholar’s own pace, and class time is also used for demonstrations, questions, and guided practice.' + (cum ? ' ' + cum : '') });
+        out.push({ t: 'bar', text: 'Teacher-Led (Synchronous) Learning' });
+        out.push({ t: 'body', text: 'In the **Teacher-Led** section you join scheduled class meetings on Optima’s VR campus, where your teacher leads instruction in real time and you learn alongside classmates. The readings, activities, assignments, and projects are the same as the Self-Guided course; what differs is the pacing — the class moves through the material together on the class schedule rather than at each scholar’s own pace, and class time is also used for demonstrations, questions, and guided practice.' + (cum ? ' ' + cum : '') });
         out.push({ t: 'body', text: '**Attendance is measured by presence and participation.** Attend the scheduled sessions on time and ready to take part. If you must miss a class, notify the school in advance and your teacher will tell you how to make up the work. Completing your work still means a **sincere attempt** — real effort on real work — and assignments open and close with each quarter.' });
         out.push({ t: 'panel', tone: 'cyan', lead: 'You meet regularly with a teacher.',
                    text: t(state.delivery.tagline) || 'The class gathers throughout the week in VR and on Microsoft Teams for live instruction and discussion.' });
-        out.push({ t: 'body', text: 'This course is also offered as an **On-Demand (asynchronous)** section that scholars pace themselves. If that is your enrollment, use the On-Demand syllabus instead of this one.' });
+        out.push({ t: 'body', text: 'This course is also offered as a **Self-Guided (asynchronous)** section that scholars pace themselves. If that is your enrollment, use the Self-Guided syllabus instead of this one.' });
       } else {
-        out.push({ t: 'bar', text: 'On-Demand (Asynchronous) Learning' });
-        out.push({ t: 'body', text: 'In the **On-Demand** section you move through the course at your own pace within each quarter, guided by due dates that keep you on track. All assignments for a quarter open at its start and close at its end; there is no grade penalty for missing an individual due date, but any assignment not completed by the end of the quarter receives a **zero**, so steady pacing matters.' + (cum ? ' ' + cum : '') });
+        out.push({ t: 'bar', text: 'Self-Guided (Asynchronous) Learning' });
+        out.push({ t: 'body', text: 'In the **Self-Guided** section you move through the course at your own pace within each quarter, guided by due dates that keep you on track. All assignments for a quarter open at its start and close at its end; there is no grade penalty for missing an individual due date, but any assignment not completed by the end of the quarter receives a **zero**, so steady pacing matters.' + (cum ? ' ' + cum : '') });
         out.push({ t: 'body', text: '**Attendance is measured by assignment completion.** Per school policy, a scholar who completes no assignment for ten consecutive school days, without notifying the school in advance, may be dropped from the course. Completion means a **sincere attempt** — real effort on real work, not rushed or corrupted files, nonsense submissions, or AI-generated filler.' });
         out.push({ t: 'panel', tone: 'cyan', lead: 'You are never on your own.',
                    text: t(state.delivery.tagline) || 'A live facilitator grades your work, gives feedback, and hosts a weekly study hall and VR workshops.' });
-        out.push({ t: 'body', text: 'This course is also taught as a **Live (synchronous)** section that meets on a schedule on Optima’s VR campus. If that is your enrollment, use the Live syllabus instead of this one.' });
+        out.push({ t: 'body', text: 'This course is also taught as a **Teacher-Led (synchronous)** section that meets on a schedule on Optima’s VR campus. If that is your enrollment, use the Teacher-Led syllabus instead of this one.' });
       }
     }
     else if (id === 'ai') {
@@ -999,8 +999,8 @@
 
     if (state.about.on) {
       var tail = isLive()
-        ? 'Optima also offers this course as an On-Demand section with the same content and expectations, described in its own syllabus. Exact pacing, scheduled dates, and a few activities may vary from section to section and term to term. Your teacher will confirm the specifics for your section.'
-        : 'Optima also offers this course as a Live section with the same content and expectations, described in its own syllabus. Exact pacing and a few activities may vary from term to term. Your facilitator will confirm the specifics for your section.';
+        ? 'Optima also offers this course as a Self-Guided section with the same content and expectations, described in its own syllabus. Exact pacing, scheduled dates, and a few activities may vary from section to section and term to term. Your teacher will confirm the specifics for your section.'
+        : 'Optima also offers this course as a Teacher-Led section with the same content and expectations, described in its own syllabus. Exact pacing and a few activities may vary from term to term. Your facilitator will confirm the specifics for your section.';
       doc.push({ t: 'note', lead: 'About this syllabus.',
                  text: 'This is the plan for the **' + modeLabel() + '** section of the course as designed. ' +
                        (t(state.about.text) ? t(state.about.text) + ' ' : '') + tail });
@@ -1021,7 +1021,7 @@
     (placed.end || []).forEach(function (c) { doc = doc.concat(customBlocks(c)); });
 
     if (state.footer.on && t(state.footer.text)) {
-      var tailF = t(m.title) + ' · ' + (isLive() ? 'Live (synchronous)' : 'On-Demand (asynchronous)') +
+      var tailF = t(m.title) + ' · ' + (isLive() ? 'Teacher-Led (synchronous)' : 'Self-Guided (asynchronous)') +
         ' section' + (t(m.code) ? ' · ' + t(m.code) : '') + ' · Optima Academy Online, ' + YEAR + '. ';
       doc.push({ t: 'footer', text: tailF + t(state.footer.text) });
     }
@@ -1638,8 +1638,8 @@
     document.getElementById('segLive').classList.toggle('on', isLive());
     document.getElementById('segOD').classList.toggle('on', !isLive());
     document.getElementById('deliveryHint').textContent = isLive()
-      ? 'The Live wording is used: scheduled meetings on the VR campus, attendance by presence and participation, and a pointer to the On-Demand syllabus.'
-      : 'The On-Demand wording is used: self-paced within each quarter, attendance by assignment completion, the ten-day rule, and a pointer to the Live syllabus.';
+      ? 'The Teacher-Led wording is used: scheduled meetings on the VR campus, attendance by presence and participation, and a pointer to the Self-Guided syllabus.'
+      : 'The Self-Guided wording is used: self-paced within each quarter, attendance by assignment completion, the ten-day rule, and a pointer to the Teacher-Led syllabus.';
     ['about', 'objectives', 'miles', 'dates', 'grading', 'delivery', 'ai', 'vr', 'scholar', 'needs', 'footer']
       .forEach(function (id) {
         var card = document.getElementById('card-' + id);
@@ -1678,7 +1678,7 @@
     if (!c.desc) bits.push('The catalogue has no description for this one yet, so write your own below.');
     if (c.prereq) bits.push('Catalogue prerequisite: ' + c.prereq + '.');
     if (c.modes && c.modes.length === 1) {
-      bits.push('The catalogue lists this course as ' + (c.modes[0] === 'Live' ? 'Live only' : 'On-Demand only') + '.');
+      bits.push('The catalogue lists this course as ' + (c.modes[0] === 'Live' ? 'Teacher-Led only' : 'Self-Guided only') + '.');
     }
     note.textContent = bits.join('  ');
   }

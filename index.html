@@ -255,14 +255,14 @@
     <section class="card">
       <h2><span><span class="step">2</span>Your section &amp; your name</span></h2>
       <div class="body">
-        <p class="hint">These show up as a row of chips under the course name in the header. Leave any of them blank and that chip disappears &mdash; an On-Demand section with no meeting time can skip the time field entirely.</p>
+        <p class="hint">These show up as a row of chips under the course name in the header. Leave any of them blank and that chip disappears &mdash; a Self-Guided section with no meeting time can skip the time field entirely.</p>
         <div class="row">
           <label class="f"><span>Term</span>
             <input type="text" data-path="course.term" placeholder="Fall 2026" /></label>
           <label class="f"><span>Section / period</span>
-            <input type="text" data-path="course.section" placeholder="Section 2 &middot; On-Demand" /></label>
+            <input type="text" data-path="course.section" placeholder="Section 2 &middot; Self-Guided" /></label>
         </div>
-        <label class="f"><span>Meeting time (skip if fully On-Demand)</span>
+        <label class="f"><span>Meeting time (skip if fully Self-Guided)</span>
           <input type="text" data-path="course.meetingTime" placeholder="Tue/Thu 10:00&ndash;10:50 AM ET" /></label>
         <hr style="border:none; border-top:1px solid var(--line); margin:6px 0 14px;" />
         <div class="row">
@@ -806,7 +806,7 @@
     var s = blankState();
     s.course.title = 'Algebra 1';
     s.course.term = 'Fall 2026';
-    s.course.section = 'Section 2 · On-Demand';
+    s.course.section = 'Section 2 · Self-Guided';
     s.course.meetingTime = 'Study Hall: Thursdays, 1:00–1:45 PM ET';
     s.course.teacherName = 'Ms. Rivera';
     s.course.teacherTitle = 'Course Instructor';
@@ -882,7 +882,7 @@
     };
 
     s.rows = [
-      { heading: 'Start Here', intro: 'New to On-Demand learning? Start with the essentials below.',
+      { heading: 'Start Here', intro: 'New to Self-Guided learning? Start with the essentials below.',
         tint: false, per: 3, cards: [
           { icon: '🚀', title: 'Start Here', desc: 'Learn how to find your way around Canvas.',
             label: 'Canvas for Students', blank: true,
@@ -906,7 +906,7 @@
         tint: false, per: 4, cards: [
           { icon: '💻', title: 'Tech Help', desc: 'Canvas trouble, passwords, devices, and troubleshooting.',
             label: 'Get Help', url: TEAMS_TECH_HELP, blank: true },
-          { icon: '🎧', title: 'On-Demand Study Halls', desc: 'The facilitator directory and drop-in times, in VR and in Teams.',
+          { icon: '🎧', title: 'Self-Guided Study Halls', desc: 'The facilitator directory and drop-in times, in VR and in Teams.',
             label: 'View Study Halls', url: '', blank: false },
           { icon: '📚', title: 'VR Encyclopedia', desc: 'Get to know your VR environment properly.',
             label: 'Open the Encyclopedia', url: '', blank: false },
@@ -1796,7 +1796,7 @@
       return '<div class="item">' +
         '<div class="item-head"><span class="item-title">Section ' + (i + 1) + '</span>' + tools('rows', i, state.rows.length) + '</div>' +
         '<label class="f"><span>Section heading</span><input type="text" data-path="rows.' + i + '.heading" value="' + escAttr(row.heading) + '" placeholder="Start Here" /></label>' +
-        '<label class="f"><span>A line of explanation under it</span><textarea data-path="rows.' + i + '.intro" placeholder="New to On-Demand learning? Start with the essentials below.">' + escAttr(row.intro) + '</textarea></label>' +
+        '<label class="f"><span>A line of explanation under it</span><textarea data-path="rows.' + i + '.intro" placeholder="New to Self-Guided learning? Start with the essentials below.">' + escAttr(row.intro) + '</textarea></label>' +
         '<div class="row">' +
           '<label class="f"><span>Cards per row</span><select data-path="rows.' + i + '.per">' +
             '<option value="3"' + (parseInt(row.per, 10) === 4 ? '' : ' selected') + '>3 across</option>' +
